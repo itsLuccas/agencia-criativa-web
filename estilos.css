@@ -1,0 +1,596 @@
+/* =========================================================
+   Agência Criativa Web - estilos.css
+   Conteúdo: variáveis, reset, Flexbox (menu, banner,
+   depoimentos), Grid (sobre, serviços, contato),
+   unidades relativas e media queries.
+   ========================================================= */
+
+/* ---------- Variáveis (identidade visual) ---------- */
+:root {
+    --cor-primaria: #6c2bd9;       /* roxo da marca */
+    --cor-primaria-escura: #4b1a9e;
+    --cor-destaque: #ffb547;       /* amarelo de destaque */
+    --cor-texto: #1f1b2e;
+    --cor-texto-suave: #5b5670;
+    --cor-fundo: #ffffff;
+    --cor-fundo-alt: #f5f2fb;
+
+    --fonte: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+
+    --raio: 0.75rem;               /* rem: relativo à fonte do <html> */
+    --sombra: 0 0.5rem 1.5rem rgba(31, 27, 46, 0.08);
+    --altura-cabecalho: 4.5rem;
+}
+
+/* ---------- Reset básico ---------- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-size: 100%;               /* 1rem = 16px (respeita a configuração do usuário) */
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--fonte);
+    color: var(--cor-texto);
+    background-color: var(--cor-fundo);
+    line-height: 1.6;
+}
+
+img {
+    max-width: 100%;               /* mídia flexível: nunca passa do container */
+    display: block;
+}
+
+a {
+    color: var(--cor-primaria);
+}
+
+ul {
+    list-style: none;
+}
+
+/* Âncoras não ficam escondidas atrás do cabeçalho fixo */
+section {
+    scroll-margin-top: var(--altura-cabecalho);
+}
+
+/* ---------- Utilitários ---------- */
+.container {
+    width: 90%;                    /* %: relativo ao elemento pai */
+    max-width: 72rem;              /* ~1152px */
+    margin-inline: auto;
+}
+
+.secao {
+    padding-block: 5rem;
+}
+
+.secao__titulo {
+    font-size: clamp(1.75rem, 1.2rem + 2vw, 2.5rem); /* cresce com a tela, com limites */
+    line-height: 1.2;
+    margin-bottom: 1rem;
+    color: var(--cor-primaria-escura);
+}
+
+.secao__titulo--centro {
+    text-align: center;
+}
+
+.secao__subtitulo {
+    text-align: center;
+    color: var(--cor-texto-suave);
+    margin-bottom: 3rem;
+}
+
+/* Botões: padding em "em" escala junto com a fonte do botão */
+.botao {
+    display: inline-block;
+    padding: 0.8em 1.6em;
+    border-radius: 2em;
+    font-weight: 600;
+    font-size: 1rem;
+    text-decoration: none;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: transform 0.2s, background-color 0.2s;
+}
+
+.botao:hover {
+    transform: translateY(-0.15em);
+}
+
+.botao--primario {
+    background-color: var(--cor-destaque);
+    color: var(--cor-texto);
+}
+
+.botao--primario:hover {
+    background-color: #ffc56e;
+}
+
+.botao--secundario {
+    border-color: #fff;
+    color: #fff;
+}
+
+.botao--secundario:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+/* =========================================================
+   CABEÇALHO + MENU (FLEXBOX)
+   ========================================================= */
+.cabecalho {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background-color: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 1px 0 rgba(31, 27, 46, 0.08);
+}
+
+.cabecalho__conteudo {
+    display: flex;
+    justify-content: space-between; /* logo à esquerda, menu à direita */
+    align-items: center;            /* centraliza na vertical (eixo secundário) */
+    min-height: var(--altura-cabecalho);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--cor-texto);
+    text-decoration: none;
+}
+
+.logo__icone {
+    color: var(--cor-primaria);
+}
+
+.logo__destaque {
+    color: var(--cor-primaria);
+}
+
+.menu__lista {
+    display: flex;                 /* itens do menu lado a lado */
+    align-items: center;
+    gap: 2rem;
+}
+
+.menu__lista a {
+    color: var(--cor-texto);
+    text-decoration: none;
+    font-weight: 500;
+    padding-block: 0.5em;
+}
+
+.menu__lista a:hover {
+    color: var(--cor-primaria);
+}
+
+.menu__lista .menu__cta {
+    background-color: var(--cor-primaria);
+    color: #fff;
+    padding: 0.5em 1.2em;
+    border-radius: 2em;
+}
+
+.menu__lista .menu__cta:hover {
+    background-color: var(--cor-primaria-escura);
+    color: #fff;
+}
+
+/* Checkbox escondido visualmente, mas ainda acessível pelo teclado */
+.menu-toggle {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Botão hambúrguer: só aparece no celular (ver media query) */
+.menu-botao {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 1.75rem;
+    height: 1.25rem;
+    cursor: pointer;
+}
+
+.menu-botao span {
+    display: block;
+    height: 3px;
+    border-radius: 3px;
+    background-color: var(--cor-texto);
+    transition: transform 0.3s, opacity 0.3s;
+}
+
+.menu-toggle:focus-visible + .menu-botao {
+    outline: 2px solid var(--cor-primaria);
+    outline-offset: 0.4rem;
+}
+
+/* =========================================================
+   HOME / BANNER
+   ========================================================= */
+.banner {
+    position: relative;
+    min-height: calc(100vh - var(--altura-cabecalho)); /* vh: altura da tela */
+    display: flex;
+    align-items: center;           /* conteúdo centralizado na vertical */
+    color: #fff;
+    overflow: hidden;
+    isolation: isolate;            /* mantém a imagem (z-index: -1) dentro do banner */
+}
+
+.banner__imagem {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;             /* preenche sem distorcer */
+    z-index: -1;
+}
+
+.banner__conteudo {
+    padding-block: 4rem;
+}
+
+.banner__etiqueta {
+    display: inline-block;
+    background-color: rgba(255, 255, 255, 0.15);
+    padding: 0.3em 1em;
+    border-radius: 2em;
+    font-size: 0.875rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+}
+
+.banner__titulo {
+    font-size: clamp(2rem, 1rem + 4vw, 3.75rem); /* vw: acompanha a largura da tela */
+    line-height: 1.1;
+    max-width: 18ch;               /* ch: largura de ~18 caracteres */
+    margin-bottom: 1.5rem;
+}
+
+.banner__texto {
+    font-size: 1.125rem;
+    max-width: 38rem;
+    opacity: 0.9;
+    margin-bottom: 2.5rem;
+}
+
+.banner__acoes {
+    display: flex;
+    flex-wrap: wrap;               /* botões descem de linha se faltar espaço */
+    gap: 1rem;
+}
+
+/* =========================================================
+   SOBRE NÓS (GRID em 2 colunas)
+   ========================================================= */
+.sobre__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* fr: frações do espaço livre */
+    align-items: center;
+    gap: 4rem;
+}
+
+.sobre__figura img {
+    border-radius: var(--raio);
+    box-shadow: var(--sombra);
+}
+
+.sobre__texto p {
+    color: var(--cor-texto-suave);
+    margin-bottom: 1.5rem;
+}
+
+.sobre__texto h3 {
+    margin-bottom: 0.75rem;
+}
+
+.valores {
+    display: grid;
+    gap: 0.6rem;
+}
+
+.valores li {
+    padding-left: 1.5em;
+    position: relative;
+}
+
+.valores li::before {
+    content: "✦";
+    position: absolute;
+    left: 0;
+    color: var(--cor-primaria);
+}
+
+/* =========================================================
+   SERVIÇOS (CSS GRID)
+   ========================================================= */
+.servicos {
+    background-color: var(--cor-fundo-alt);
+}
+
+.servicos__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 colunas iguais no desktop */
+    gap: 2rem;
+}
+
+.card {
+    background-color: var(--cor-fundo);
+    padding: 2em;
+    border-radius: var(--raio);
+    box-shadow: var(--sombra);
+    transition: transform 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-0.4rem);
+}
+
+.card__icone {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    font-size: 1.75rem;
+    border-radius: 50%;
+    background-color: var(--cor-fundo-alt);
+    margin-bottom: 1rem;
+}
+
+.card h3 {
+    font-size: 1.25rem;
+    margin-bottom: 0.5rem;
+}
+
+.card p {
+    color: var(--cor-texto-suave);
+}
+
+/* =========================================================
+   DEPOIMENTOS (FLEXBOX com quebra de linha)
+   ========================================================= */
+.depoimentos__lista {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2rem;
+}
+
+.depoimento {
+    flex: 1 1 18rem;               /* cresce, encolhe e tem base de 18rem */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* autor sempre no rodapé do card */
+    gap: 1.5rem;
+    padding: 2em;
+    border-radius: var(--raio);
+    border-top: 0.3rem solid var(--cor-primaria);
+    background-color: var(--cor-fundo-alt);
+}
+
+.depoimento blockquote {
+    font-style: italic;
+    color: var(--cor-texto-suave);
+}
+
+.depoimento figcaption {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    font-size: 0.9rem;
+    line-height: 1.3;
+}
+
+.depoimento__avatar {
+    flex-shrink: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    background-color: var(--cor-primaria);
+    color: #fff;
+    font-weight: 700;
+}
+
+/* =========================================================
+   CONTATO (GRID 1fr 1.5fr)
+   ========================================================= */
+.contato {
+    background-color: var(--cor-fundo-alt);
+}
+
+.contato__grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 4rem;
+}
+
+.contato__info p {
+    color: var(--cor-texto-suave);
+    margin-bottom: 2rem;
+}
+
+address {
+    font-style: normal;
+}
+
+.contato__lista {
+    display: grid;
+    gap: 1rem;
+}
+
+.contato__lista li {
+    display: flex;
+    gap: 0.75rem;
+}
+
+.formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    background-color: var(--cor-fundo);
+    padding: 2.5rem;
+    border-radius: var(--raio);
+    box-shadow: var(--sombra);
+}
+
+.formulario__campo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.formulario label {
+    font-weight: 600;
+}
+
+.formulario input,
+.formulario textarea {
+    font: inherit;
+    padding: 0.75em 1em;
+    border: 1px solid #d6d0e6;
+    border-radius: 0.5rem;
+    width: 100%;
+}
+
+.formulario input:focus,
+.formulario textarea:focus {
+    outline: 2px solid var(--cor-primaria);
+    border-color: transparent;
+}
+
+.formulario textarea {
+    resize: vertical;
+}
+
+.formulario .botao {
+    align-self: flex-start;
+}
+
+/* ---------- Rodapé ---------- */
+.rodape {
+    background-color: var(--cor-texto);
+    color: #cfcae0;
+    text-align: center;
+    padding-block: 2rem;
+    font-size: 0.9rem;
+}
+
+/* =========================================================
+   MEDIA QUERIES
+   ========================================================= */
+
+/* Tablet (até 900px) */
+@media (max-width: 900px) {
+    .servicos__grid {
+        grid-template-columns: repeat(2, 1fr); /* 3 -> 2 colunas */
+    }
+
+    .sobre__grid,
+    .contato__grid {
+        gap: 2.5rem;
+    }
+}
+
+/* Celular (até 768px): menu vira hambúrguer e o layout empilha */
+@media (max-width: 768px) {
+    .secao {
+        padding-block: 3.5rem;
+    }
+
+    .menu-botao {
+        display: flex;
+    }
+
+    /* Menu fechado: escondido abaixo do cabeçalho */
+    .menu {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background-color: var(--cor-fundo);
+        box-shadow: var(--sombra);
+        display: none;
+    }
+
+    /* Checkbox marcado -> mostra o menu */
+    .menu-toggle:checked ~ .menu {
+        display: block;
+    }
+
+    .menu__lista {
+        flex-direction: column;    /* itens um embaixo do outro */
+        align-items: stretch;
+        gap: 0;
+        padding: 1rem 5%;
+    }
+
+    .menu__lista a {
+        display: block;
+        padding: 0.9em 0;
+        border-bottom: 1px solid var(--cor-fundo-alt);
+    }
+
+    .menu__lista .menu__cta {
+        margin-top: 0.75rem;
+        text-align: center;
+        border-bottom: none;
+    }
+
+    /* Hambúrguer vira "X" quando aberto */
+    .menu-toggle:checked + .menu-botao span:nth-child(1) {
+        transform: translateY(0.53rem) rotate(45deg);
+    }
+
+    .menu-toggle:checked + .menu-botao span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .menu-toggle:checked + .menu-botao span:nth-child(3) {
+        transform: translateY(-0.53rem) rotate(-45deg);
+    }
+
+    .sobre__grid,
+    .contato__grid {
+        grid-template-columns: 1fr; /* 2 colunas -> 1 coluna */
+    }
+
+    .formulario {
+        padding: 1.5rem;
+    }
+}
+
+/* Celular pequeno (até 480px) */
+@media (max-width: 480px) {
+    .servicos__grid {
+        grid-template-columns: 1fr; /* 2 -> 1 coluna */
+    }
+
+    .banner__acoes .botao {
+        flex: 1 1 100%;            /* botões ocupam a largura toda */
+        text-align: center;
+    }
+
+    .formulario .botao {
+        align-self: stretch;
+    }
+}
