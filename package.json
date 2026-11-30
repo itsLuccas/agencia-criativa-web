@@ -1,0 +1,13 @@
+{
+  "name": "agencia-criativa-web",
+  "version": "1.0.0",
+  "description": "Site institucional fictício da Agência Criativa Web - projeto do curso Front-End da EBAC",
+  "private": true,
+  "scripts": {
+    "build": "sass scss/estilos.scss css/estilos.css --no-source-map",
+    "watch": "sass --watch scss/estilos.scss:css/estilos.css --no-source-map"
+  },
+  "devDependencies": {
+    "sass": "^1.80.0"
+  }
+}

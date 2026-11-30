@@ -1,0 +1,42 @@
+// =========================================================
+// _variaveis.scss
+// Todos os valores da identidade visual em um só lugar.
+// Trocar uma linha aqui muda o site inteiro.
+// =========================================================
+
+// ---------- Cores ----------
+$cor-primaria: #6c2bd9;
+$cor-primaria-escura: #4b1a9e;
+$cor-destaque: #ffb547;
+$cor-destaque-clara: #ffc56e;
+$cor-texto: #1f1b2e;
+$cor-texto-suave: #5b5670;
+$cor-texto-rodape: #cfcae0;
+$cor-fundo: #ffffff;
+$cor-fundo-alt: #f5f2fb;
+$cor-borda: #d6d0e6;
+$cor-branca: #fff;
+
+// ---------- Tipografia ----------
+$fonte: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+$fonte-base: 1rem;
+
+// ---------- Espaçamento ----------
+// Unidade base: os demais espaçamentos são múltiplos dela
+// (ex.: $espacamento * 2 = 2rem, math.div($espacamento, 2) = 0.5rem).
+$espacamento: 1rem;
+
+// ---------- Formas e efeitos ----------
+$raio: 0.75rem;
+$raio-pilula: 2em;
+$sombra: 0 0.5rem 1.5rem rgba($cor-texto, 0.08);
+$transicao: 0.2s;
+
+// ---------- Medidas ----------
+$altura-cabecalho: 4.5rem;
+$largura-maxima: 72rem;
+
+// ---------- Breakpoints ----------
+$bp-tablet: 900px;
+$bp-celular: 768px;
+$bp-celular-pequeno: 480px;

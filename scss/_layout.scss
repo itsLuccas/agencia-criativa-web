@@ -1,0 +1,284 @@
+// =========================================================
+// _layout.scss
+// Estrutura da página: container, seções e os blocos de cada
+// parte do site (cabecalho, banner, sobre, servicos,
+// depoimentos, contato e rodape).
+// =========================================================
+@use 'sass:math';
+@use 'variaveis' as *;
+@use 'mixins' as *;
+
+// ---------- Bloco: container ----------
+.container {
+  width: 90%;
+  max-width: $largura-maxima;
+  margin-inline: auto;
+}
+
+// ---------- Bloco: secao ----------
+.secao {
+  padding-block: $espacamento * 5;
+  scroll-margin-top: $altura-cabecalho; // âncora não fica atrás do cabeçalho
+
+  @include ate($bp-celular) {
+    padding-block: $espacamento * 3.5;
+  }
+
+  &--alternada {
+    background-color: $cor-fundo-alt;
+  }
+
+  &__titulo {
+    font-size: clamp(1.75rem, 1.2rem + 2vw, 2.5rem);
+    line-height: 1.2;
+    margin-bottom: $espacamento;
+    color: $cor-primaria-escura;
+
+    &--centro {
+      text-align: center;
+    }
+  }
+
+  &__subtitulo {
+    text-align: center;
+    color: $cor-texto-suave;
+    margin-bottom: $espacamento * 3;
+  }
+}
+
+// ---------- Bloco: cabecalho ----------
+.cabecalho {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: rgba($cor-fundo, 0.95);
+  box-shadow: 0 1px 0 rgba($cor-texto, 0.08);
+
+  &__conteudo {
+    display: flex;
+    justify-content: space-between; // logo à esquerda, menu à direita
+    align-items: center;
+    min-height: $altura-cabecalho;
+  }
+
+  // Checkbox que guarda o estado do menu hambúrguer
+  &__toggle {
+    @include esconder-visualmente;
+
+    // Exceção consciente ao BEM: sem JavaScript, o único jeito de reagir
+    // ao checkbox é com os combinadores + e ~ a partir de :checked.
+    &:focus-visible + .cabecalho__hamburguer {
+      outline: 2px solid $cor-primaria;
+      outline-offset: $espacamento * 0.4;
+    }
+
+    @include ate($bp-celular) {
+      &:checked ~ .menu {
+        display: block;
+      }
+
+      // Hambúrguer vira "X" quando aberto
+      &:checked + .cabecalho__hamburguer .cabecalho__hamburguer-linha:nth-child(1) {
+        transform: translateY(0.53rem) rotate(45deg);
+      }
+
+      &:checked + .cabecalho__hamburguer .cabecalho__hamburguer-linha:nth-child(2) {
+        opacity: 0;
+      }
+
+      &:checked + .cabecalho__hamburguer .cabecalho__hamburguer-linha:nth-child(3) {
+        transform: translateY(-0.53rem) rotate(-45deg);
+      }
+    }
+  }
+
+  // Botão hambúrguer: só aparece no celular
+  &__hamburguer {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 1.75rem;
+    height: 1.25rem;
+    cursor: pointer;
+
+    @include ate($bp-celular) {
+      display: flex;
+    }
+  }
+
+  &__hamburguer-linha {
+    display: block;
+    height: 3px;
+    border-radius: 3px;
+    background-color: $cor-texto;
+    transition: transform 0.3s, opacity 0.3s;
+  }
+}
+
+// ---------- Bloco: banner ----------
+.banner {
+  position: relative;
+  isolation: isolate; // mantém a imagem (z-index: -1) dentro do banner
+  display: flex;
+  align-items: center;
+  min-height: calc(100vh - $altura-cabecalho);
+  overflow: hidden;
+  color: $cor-branca;
+  scroll-margin-top: $altura-cabecalho;
+
+  &__imagem {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; // preenche sem distorcer
+  }
+
+  &__conteudo {
+    padding-block: $espacamento * 4;
+  }
+
+  &__etiqueta {
+    display: inline-block;
+    margin-bottom: $espacamento * 1.5;
+    padding: 0.3em 1em;
+    border-radius: $raio-pilula;
+    background-color: rgba($cor-branca, 0.15);
+    font-size: $fonte-base * 0.875;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  &__titulo {
+    max-width: 18ch;
+    margin-bottom: $espacamento * 1.5;
+    font-size: clamp(2rem, 1rem + 4vw, 3.75rem);
+    line-height: 1.1;
+  }
+
+  &__texto {
+    max-width: 38rem;
+    margin-bottom: $espacamento * 2.5;
+    font-size: $fonte-base * 1.125;
+    opacity: 0.9;
+  }
+
+  &__acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $espacamento;
+  }
+
+  // Mix BEM: elemento do banner aplicado junto ao bloco .botao
+  &__botao {
+    @include ate($bp-celular-pequeno) {
+      flex: 1 1 100%; // botões ocupam a largura toda
+      text-align: center;
+    }
+  }
+}
+
+// ---------- Bloco: sobre ----------
+.sobre {
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: $espacamento * 4;
+
+    @include ate($bp-tablet) {
+      gap: $espacamento * 2.5;
+    }
+
+    @include ate($bp-celular) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__imagem {
+    border-radius: $raio;
+    box-shadow: $sombra;
+  }
+
+  &__paragrafo {
+    margin-bottom: $espacamento * 1.5;
+    color: $cor-texto-suave;
+  }
+
+  &__subtitulo {
+    margin-bottom: $espacamento * 0.75;
+  }
+}
+
+// ---------- Bloco: servicos ----------
+.servicos {
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: $espacamento * 2;
+
+    @include ate($bp-tablet) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include ate($bp-celular-pequeno) {
+      grid-template-columns: 1fr;
+    }
+  }
+}
+
+// ---------- Bloco: depoimentos ----------
+.depoimentos {
+  &__lista {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: $espacamento * 2;
+  }
+}
+
+// ---------- Bloco: contato ----------
+.contato {
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: $espacamento * 4;
+
+    @include ate($bp-tablet) {
+      gap: $espacamento * 2.5;
+    }
+
+    @include ate($bp-celular) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__texto {
+    margin-bottom: $espacamento * 2;
+    color: $cor-texto-suave;
+  }
+
+  &__endereco {
+    font-style: normal;
+  }
+
+  &__lista {
+    display: grid;
+    gap: $espacamento;
+  }
+
+  &__item {
+    display: flex;
+    gap: $espacamento * 0.75;
+  }
+}
+
+// ---------- Bloco: rodape ----------
+.rodape {
+  padding-block: $espacamento * 2;
+  background-color: $cor-texto;
+  color: $cor-texto-rodape;
+  font-size: $fonte-base * 0.9;
+  text-align: center;
+}

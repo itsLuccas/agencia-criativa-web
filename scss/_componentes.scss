@@ -1,0 +1,246 @@
+// =========================================================
+// _componentes.scss
+// Blocos BEM reutilizáveis: botao, logo, menu, card, valores,
+// depoimento e formulario.
+// Aninhamento moderado: só & para elementos (__), modificadores (--),
+// estados (:hover) e media queries do próprio bloco.
+// =========================================================
+@use 'sass:math';
+@use 'variaveis' as *;
+@use 'mixins' as *;
+
+// ---------- Bloco: botao ----------
+.botao {
+  display: inline-block;
+  padding: 0.8em 1.6em;
+  border: 2px solid transparent;
+  border-radius: $raio-pilula;
+  font-size: $fonte-base;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform $transicao, background-color $transicao;
+
+  &:hover {
+    transform: translateY(-0.15em);
+  }
+
+  &--primario {
+    @include botao-variante($cor-destaque, $cor-texto, $cor-destaque-clara);
+  }
+
+  &--secundario {
+    @include botao-variante(transparent, $cor-branca, rgba($cor-branca, 0.15), $cor-branca);
+  }
+}
+
+// ---------- Bloco: logo ----------
+.logo {
+  display: flex;
+  align-items: center;
+  gap: $espacamento * 0.4;
+  font-size: $fonte-base * 1.5;
+  font-weight: 800;
+  color: $cor-texto;
+  text-decoration: none;
+
+  &__destaque {
+    color: $cor-primaria;
+  }
+}
+
+// ---------- Bloco: menu ----------
+.menu {
+  // Celular: menu fechado, escondido abaixo do cabeçalho
+  @include ate($bp-celular) {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background-color: $cor-fundo;
+    box-shadow: $sombra;
+  }
+
+  &__lista {
+    display: flex;
+    align-items: center;
+    gap: $espacamento * 2;
+
+    @include ate($bp-celular) {
+      flex-direction: column; // itens um embaixo do outro
+      align-items: stretch;
+      gap: 0;
+      padding: $espacamento 5%;
+    }
+  }
+
+  &__link {
+    padding-block: 0.5em;
+    color: $cor-texto;
+    font-weight: 500;
+    text-decoration: none;
+
+    &:hover {
+      color: $cor-primaria;
+    }
+
+    @include ate($bp-celular) {
+      display: block;
+      padding: 0.9em 0;
+      border-bottom: 1px solid $cor-fundo-alt;
+    }
+
+    &--destaque {
+      padding: 0.5em 1.2em;
+      border-radius: $raio-pilula;
+      background-color: $cor-primaria;
+      color: $cor-branca;
+
+      &:hover {
+        background-color: $cor-primaria-escura;
+        color: $cor-branca;
+      }
+
+      @include ate($bp-celular) {
+        margin-top: $espacamento * 0.75;
+        padding: 0.5em 1.2em;
+        border-bottom: none;
+        text-align: center;
+      }
+    }
+  }
+}
+
+// ---------- Bloco: card ----------
+.card {
+  padding: 2em;
+  border-radius: $raio;
+  background-color: $cor-fundo;
+  box-shadow: $sombra;
+  transition: transform $transicao;
+
+  &:hover {
+    transform: translateY(-0.4rem);
+  }
+
+  &__icone {
+    @include flex-centro(inline-flex);
+    @include circulo($espacamento * 3.5);
+    margin-bottom: $espacamento;
+    background-color: $cor-fundo-alt;
+    font-size: $fonte-base * 1.75;
+  }
+
+  &__titulo {
+    margin-bottom: math.div($espacamento, 2);
+    font-size: $fonte-base * 1.25;
+  }
+
+  &__texto {
+    color: $cor-texto-suave;
+  }
+}
+
+// ---------- Bloco: valores (lista com marcador ✦) ----------
+.valores {
+  display: grid;
+  gap: $espacamento * 0.6;
+
+  &__item {
+    position: relative;
+    padding-left: 1.5em;
+
+    &::before {
+      content: "✦";
+      position: absolute;
+      left: 0;
+      color: $cor-primaria;
+    }
+  }
+}
+
+// ---------- Bloco: depoimento ----------
+.depoimento {
+  flex: 1 1 18rem; // cresce, encolhe e tem base de 18rem
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; // autor sempre no rodapé do card
+  gap: $espacamento * 1.5;
+  padding: 2em;
+  border-top: 0.3rem solid $cor-primaria;
+  border-radius: $raio;
+  background-color: $cor-fundo-alt;
+
+  &__citacao {
+    color: $cor-texto-suave;
+    font-style: italic;
+  }
+
+  &__autor {
+    display: flex;
+    align-items: center;
+    gap: $espacamento * 0.8;
+    font-size: $fonte-base * 0.9;
+    line-height: 1.3;
+  }
+
+  &__avatar {
+    flex-shrink: 0;
+    @include flex-centro;
+    @include circulo($espacamento * 3);
+    background-color: $cor-primaria;
+    color: $cor-branca;
+    font-weight: 700;
+  }
+}
+
+// ---------- Bloco: formulario ----------
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: $espacamento * 1.25;
+  padding: $espacamento * 2.5;
+  border-radius: $raio;
+  background-color: $cor-fundo;
+  box-shadow: $sombra;
+
+  @include ate($bp-celular) {
+    padding: $espacamento * 1.5;
+  }
+
+  &__campo {
+    display: flex;
+    flex-direction: column;
+    gap: $espacamento * 0.4;
+  }
+
+  &__rotulo {
+    font-weight: 600;
+  }
+
+  &__entrada {
+    width: 100%;
+    padding: 0.75em 1em;
+    border: 1px solid $cor-borda;
+    border-radius: calc($espacamento / 2);
+    font: inherit;
+
+    &:focus {
+      outline: 2px solid $cor-primaria;
+      border-color: transparent;
+    }
+
+    &--area {
+      resize: vertical;
+    }
+  }
+
+  &__botao {
+    align-self: flex-start;
+
+    @include ate($bp-celular-pequeno) {
+      align-self: stretch;
+    }
+  }
+}

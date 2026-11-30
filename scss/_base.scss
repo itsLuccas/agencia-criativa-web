@@ -1,0 +1,39 @@
+// =========================================================
+// _base.scss
+// Reset e estilos padrão de tags. Única parte do projeto com
+// seletores de tag: são regras globais que valem para a página toda.
+// =========================================================
+@use 'variaveis' as *;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 100%; // 1rem = 16px (respeita a configuração do usuário)
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: $fonte;
+  color: $cor-texto;
+  background-color: $cor-fundo;
+  line-height: 1.6;
+}
+
+img {
+  max-width: 100%; // mídia flexível: nunca passa do container
+  display: block;
+}
+
+a {
+  color: $cor-primaria;
+}
+
+ul {
+  list-style: none;
+}

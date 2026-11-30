@@ -1,0 +1,15 @@
+// =========================================================
+// estilos.scss - arquivo principal
+// Não tem estilos próprios: só reúne os partials na ordem certa.
+//
+// Para compilar (gera css/estilos.css):
+//   npm run build
+// ou, com o SASS instalado globalmente:
+//   sass scss/estilos.scss css/estilos.css --no-source-map
+// =========================================================
+
+@use 'variaveis';   // valores da identidade visual (não gera CSS)
+@use 'mixins';      // blocos reutilizáveis (não gera CSS)
+@use 'base';        // reset e estilos de tags
+@use 'componentes'; // botao, logo, menu, card, valores, depoimento, formulario
+@use 'layout';      // container, secao e as seções da página

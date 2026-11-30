@@ -1,0 +1,46 @@
+// =========================================================
+// _mixins.scss
+// Blocos de código reutilizáveis (geram CSS só onde são incluídos).
+// =========================================================
+@use 'variaveis' as *;
+
+// Media query: aplica o conteúdo até a largura informada.
+// Uso: @include ate($bp-celular) { ... }
+@mixin ate($largura) {
+  @media (max-width: $largura) {
+    @content;
+  }
+}
+
+// Centraliza o conteúdo nos dois eixos com Flexbox.
+// Uso: @include flex-centro;  ou  @include flex-centro(inline-flex);
+@mixin flex-centro($display: flex) {
+  display: $display;
+  justify-content: center;
+  align-items: center;
+}
+
+// Círculo de tamanho fixo (ícones e avatares).
+@mixin circulo($tamanho) {
+  width: $tamanho;
+  height: $tamanho;
+  border-radius: 50%;
+}
+
+// Variante de cor do botão padrão (fundo, texto, fundo no hover e borda).
+@mixin botao-variante($fundo, $texto, $fundo-hover, $borda: transparent) {
+  background-color: $fundo;
+  border-color: $borda;
+  color: $texto;
+
+  &:hover {
+    background-color: $fundo-hover;
+  }
+}
+
+// Esconde o elemento da tela, mas mantém acessível pelo teclado.
+@mixin esconder-visualmente {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
