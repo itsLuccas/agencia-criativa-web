@@ -2,7 +2,7 @@
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
-    <!-- Meta viewport: faz a página usar a largura real do dispositivo (aula 2) -->
+    <!-- Meta viewport: faz a página usar a largura real do dispositivo -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Agência Criativa Web: design e desenvolvimento de sites, identidade visual e marketing digital.">
     <title>Agência Criativa Web</title>
@@ -10,27 +10,30 @@
 </head>
 <body>
 
-    <!-- ===================== CABEÇALHO ===================== -->
+    <!-- ===================== CABEÇALHO (bloco: cabecalho) ===================== -->
     <header class="cabecalho">
         <div class="container cabecalho__conteudo">
             <a href="#home" class="logo" aria-label="Agência Criativa Web - voltar ao início">
-                <span class="logo__icone" aria-hidden="true">✦</span>
+                <span class="logo__destaque" aria-hidden="true">✦</span>
                 Criativa<span class="logo__destaque">Web</span>
             </a>
 
             <!-- Menu hambúrguer só com CSS: o checkbox guarda o estado aberto/fechado -->
-            <input type="checkbox" id="menu-toggle" class="menu-toggle">
-            <label for="menu-toggle" class="menu-botao" aria-label="Abrir ou fechar o menu">
-                <span></span><span></span><span></span>
+            <input type="checkbox" id="menu-toggle" class="cabecalho__toggle">
+            <label for="menu-toggle" class="cabecalho__hamburguer" aria-label="Abrir ou fechar o menu">
+                <span class="cabecalho__hamburguer-linha"></span>
+                <span class="cabecalho__hamburguer-linha"></span>
+                <span class="cabecalho__hamburguer-linha"></span>
             </label>
 
+            <!-- Bloco: menu -->
             <nav class="menu" aria-label="Menu principal">
                 <ul class="menu__lista">
-                    <li><a href="#home">Home</a></li>
-                    <li><a href="#sobre">Sobre Nós</a></li>
-                    <li><a href="#servicos">Serviços</a></li>
-                    <li><a href="#depoimentos">Depoimentos</a></li>
-                    <li><a href="#contato" class="menu__cta">Contato</a></li>
+                    <li class="menu__item"><a href="#home" class="menu__link">Home</a></li>
+                    <li class="menu__item"><a href="#sobre" class="menu__link">Sobre Nós</a></li>
+                    <li class="menu__item"><a href="#servicos" class="menu__link">Serviços</a></li>
+                    <li class="menu__item"><a href="#depoimentos" class="menu__link">Depoimentos</a></li>
+                    <li class="menu__item"><a href="#contato" class="menu__link menu__link--destaque">Contato</a></li>
                 </ul>
             </nav>
         </div>
@@ -38,9 +41,9 @@
 
     <main>
 
-        <!-- ===================== HOME (BANNER) ===================== -->
+        <!-- ===================== HOME (bloco: banner) ===================== -->
         <section id="home" class="banner">
-            <!-- srcset + sizes: o navegador escolhe o arquivo mais leve para a tela (aula 2) -->
+            <!-- srcset + sizes: o navegador escolhe o arquivo mais leve para a tela -->
             <img
                 class="banner__imagem"
                 src="img/banner-1200.jpg"
@@ -59,17 +62,19 @@
                     Nosso diferencial: cada projeto nasce pensado primeiro para o celular.
                 </p>
                 <div class="banner__acoes">
-                    <a href="#contato" class="botao botao--primario">Fale com a gente</a>
-                    <a href="#servicos" class="botao botao--secundario">Ver serviços</a>
+                    <!-- Mix BEM: o bloco "botao" + o elemento "banner__botao" no mesmo elemento -->
+                    <a href="#contato" class="botao botao--primario banner__botao">Fale com a gente</a>
+                    <a href="#servicos" class="botao botao--secundario banner__botao">Ver serviços</a>
                 </div>
             </div>
         </section>
 
-        <!-- ===================== SOBRE NÓS ===================== -->
+        <!-- ===================== SOBRE NÓS (bloco: sobre) ===================== -->
         <section id="sobre" class="secao sobre">
             <div class="container sobre__grid">
                 <figure class="sobre__figura">
                     <img
+                        class="sobre__imagem"
                         src="img/equipe-1200.jpg"
                         srcset="img/equipe-600.jpg 600w,
                                 img/equipe-1200.jpg 1200w,
@@ -81,24 +86,25 @@
 
                 <div class="sobre__texto">
                     <h2 class="secao__titulo">Sobre Nós</h2>
-                    <p>
+                    <p class="sobre__paragrafo">
                         A <strong>Agência Criativa Web</strong> nasceu em 2018 da vontade de unir design
                         e tecnologia. Somos uma equipe de designers, desenvolvedores e estrategistas que
                         ajuda pequenas e médias empresas a crescer no ambiente digital.
                     </p>
-                    <h3>Nossos valores</h3>
+                    <h3 class="sobre__subtitulo">Nossos valores</h3>
+                    <!-- Bloco: valores (lista reutilizável com marcador) -->
                     <ul class="valores">
-                        <li><strong>Clareza:</strong> comunicação simples, sem "tecniquês".</li>
-                        <li><strong>Acessibilidade:</strong> sites que todo mundo consegue usar.</li>
-                        <li><strong>Performance:</strong> páginas leves e rápidas em qualquer conexão.</li>
-                        <li><strong>Parceria:</strong> acompanhamos o cliente depois da entrega.</li>
+                        <li class="valores__item"><strong>Clareza:</strong> comunicação simples, sem "tecniquês".</li>
+                        <li class="valores__item"><strong>Acessibilidade:</strong> sites que todo mundo consegue usar.</li>
+                        <li class="valores__item"><strong>Performance:</strong> páginas leves e rápidas em qualquer conexão.</li>
+                        <li class="valores__item"><strong>Parceria:</strong> acompanhamos o cliente depois da entrega.</li>
                     </ul>
                 </div>
             </div>
         </section>
 
-        <!-- ===================== SERVIÇOS (CSS GRID) ===================== -->
-        <section id="servicos" class="secao servicos">
+        <!-- ===================== SERVIÇOS (bloco: servicos + bloco: card) ===================== -->
+        <section id="servicos" class="secao secao--alternada servicos">
             <div class="container">
                 <h2 class="secao__titulo secao__titulo--centro">Serviços</h2>
                 <p class="secao__subtitulo">Tudo o que sua marca precisa para se destacar online.</p>
@@ -106,39 +112,39 @@
                 <ul class="servicos__grid">
                     <li class="card">
                         <span class="card__icone" aria-hidden="true">🎨</span>
-                        <h3>Identidade Visual</h3>
-                        <p>Logo, paleta de cores e tipografia que traduzem a personalidade da sua marca.</p>
+                        <h3 class="card__titulo">Identidade Visual</h3>
+                        <p class="card__texto">Logo, paleta de cores e tipografia que traduzem a personalidade da sua marca.</p>
                     </li>
                     <li class="card">
                         <span class="card__icone" aria-hidden="true">💻</span>
-                        <h3>Sites Responsivos</h3>
-                        <p>Páginas que se adaptam a celulares, tablets e desktops sem perder qualidade.</p>
+                        <h3 class="card__titulo">Sites Responsivos</h3>
+                        <p class="card__texto">Páginas que se adaptam a celulares, tablets e desktops sem perder qualidade.</p>
                     </li>
                     <li class="card">
                         <span class="card__icone" aria-hidden="true">🛒</span>
-                        <h3>Lojas Virtuais</h3>
-                        <p>E-commerce completo, com catálogo, carrinho e integração com meios de pagamento.</p>
+                        <h3 class="card__titulo">Lojas Virtuais</h3>
+                        <p class="card__texto">E-commerce completo, com catálogo, carrinho e integração com meios de pagamento.</p>
                     </li>
                     <li class="card">
                         <span class="card__icone" aria-hidden="true">📱</span>
-                        <h3>UI/UX Design</h3>
-                        <p>Interfaces intuitivas, testadas com usuários reais antes de ir para o código.</p>
+                        <h3 class="card__titulo">UI/UX Design</h3>
+                        <p class="card__texto">Interfaces intuitivas, testadas com usuários reais antes de ir para o código.</p>
                     </li>
                     <li class="card">
                         <span class="card__icone" aria-hidden="true">📈</span>
-                        <h3>Marketing Digital</h3>
-                        <p>Gestão de redes sociais, anúncios e SEO para atrair mais clientes.</p>
+                        <h3 class="card__titulo">Marketing Digital</h3>
+                        <p class="card__texto">Gestão de redes sociais, anúncios e SEO para atrair mais clientes.</p>
                     </li>
                     <li class="card">
                         <span class="card__icone" aria-hidden="true">🛠️</span>
-                        <h3>Manutenção</h3>
-                        <p>Atualizações, backups e suporte contínuo para o seu site nunca sair do ar.</p>
+                        <h3 class="card__titulo">Manutenção</h3>
+                        <p class="card__texto">Atualizações, backups e suporte contínuo para o seu site nunca sair do ar.</p>
                     </li>
                 </ul>
             </div>
         </section>
 
-        <!-- ===================== DEPOIMENTOS (FLEXBOX) ===================== -->
+        <!-- ===================== DEPOIMENTOS (bloco: depoimentos + bloco: depoimento) ===================== -->
         <section id="depoimentos" class="secao depoimentos">
             <div class="container">
                 <h2 class="secao__titulo secao__titulo--centro">Depoimentos</h2>
@@ -146,30 +152,30 @@
 
                 <div class="depoimentos__lista">
                     <figure class="depoimento">
-                        <blockquote>
+                        <blockquote class="depoimento__citacao">
                             <p>"O novo site dobrou os pedidos pelo celular em três meses. A equipe entendeu exatamente o que a padaria precisava."</p>
                         </blockquote>
-                        <figcaption>
+                        <figcaption class="depoimento__autor">
                             <span class="depoimento__avatar" aria-hidden="true">MS</span>
                             <span><strong>Mariana Souza</strong><br>Padaria Pão Dourado</span>
                         </figcaption>
                     </figure>
 
                     <figure class="depoimento">
-                        <blockquote>
+                        <blockquote class="depoimento__citacao">
                             <p>"Profissionais, rápidos e muito atenciosos. A identidade visual ficou com a cara do nosso escritório."</p>
                         </blockquote>
-                        <figcaption>
+                        <figcaption class="depoimento__autor">
                             <span class="depoimento__avatar" aria-hidden="true">RL</span>
                             <span><strong>Ricardo Lima</strong><br>Lima &amp; Associados</span>
                         </figcaption>
                     </figure>
 
                     <figure class="depoimento">
-                        <blockquote>
+                        <blockquote class="depoimento__citacao">
                             <p>"Nossa loja virtual ficou leve e fácil de usar. O suporte depois da entrega fez toda a diferença."</p>
                         </blockquote>
-                        <figcaption>
+                        <figcaption class="depoimento__autor">
                             <span class="depoimento__avatar" aria-hidden="true">JA</span>
                             <span><strong>Juliana Alves</strong><br>Ateliê Fio &amp; Arte</span>
                         </figcaption>
@@ -178,18 +184,18 @@
             </div>
         </section>
 
-        <!-- ===================== CONTATO ===================== -->
-        <section id="contato" class="secao contato">
+        <!-- ===================== CONTATO (bloco: contato + bloco: formulario) ===================== -->
+        <section id="contato" class="secao secao--alternada contato">
             <div class="container contato__grid">
                 <div class="contato__info">
                     <h2 class="secao__titulo">Contato</h2>
-                    <p>Conte sua ideia para a gente. Respondemos em até 1 dia útil.</p>
+                    <p class="contato__texto">Conte sua ideia para a gente. Respondemos em até 1 dia útil.</p>
 
-                    <address>
+                    <address class="contato__endereco">
                         <ul class="contato__lista">
-                            <li><span aria-hidden="true">📍</span> Rua das Ideias, 123 – Centro, São Paulo – SP</li>
-                            <li><span aria-hidden="true">📞</span> <a href="tel:+5511999990000">(11) 99999-0000</a></li>
-                            <li><span aria-hidden="true">✉️</span> <a href="mailto:contato@criativaweb.com.br">contato@criativaweb.com.br</a></li>
+                            <li class="contato__item"><span aria-hidden="true">📍</span> Rua das Ideias, 123 – Centro, São Paulo – SP</li>
+                            <li class="contato__item"><span aria-hidden="true">📞</span> <a href="tel:+5511999990000">(11) 99999-0000</a></li>
+                            <li class="contato__item"><span aria-hidden="true">✉️</span> <a href="mailto:contato@criativaweb.com.br">contato@criativaweb.com.br</a></li>
                         </ul>
                     </address>
                 </div>
@@ -197,25 +203,25 @@
                 <!-- Sem backend: o action="#" mantém o envio na própria página -->
                 <form class="formulario" action="#" method="post">
                     <div class="formulario__campo">
-                        <label for="nome">Nome</label>
-                        <input type="text" id="nome" name="nome" placeholder="Seu nome" required>
+                        <label for="nome" class="formulario__rotulo">Nome</label>
+                        <input type="text" id="nome" name="nome" class="formulario__entrada" placeholder="Seu nome" required>
                     </div>
                     <div class="formulario__campo">
-                        <label for="email">E-mail</label>
-                        <input type="email" id="email" name="email" placeholder="voce@email.com" required>
+                        <label for="email" class="formulario__rotulo">E-mail</label>
+                        <input type="email" id="email" name="email" class="formulario__entrada" placeholder="voce@email.com" required>
                     </div>
                     <div class="formulario__campo">
-                        <label for="mensagem">Mensagem</label>
-                        <textarea id="mensagem" name="mensagem" rows="5" placeholder="Como podemos ajudar?" required></textarea>
+                        <label for="mensagem" class="formulario__rotulo">Mensagem</label>
+                        <textarea id="mensagem" name="mensagem" rows="5" class="formulario__entrada formulario__entrada--area" placeholder="Como podemos ajudar?" required></textarea>
                     </div>
-                    <button type="submit" class="botao botao--primario">Enviar mensagem</button>
+                    <button type="submit" class="botao botao--primario formulario__botao">Enviar mensagem</button>
                 </form>
             </div>
         </section>
 
     </main>
 
-    <!-- ===================== RODAPÉ ===================== -->
+    <!-- ===================== RODAPÉ (bloco: rodape) ===================== -->
     <footer class="rodape">
         <div class="container">
             <p>&copy; 2026 Agência Criativa Web – projeto fictício para o curso Front-End da EBAC.</p>

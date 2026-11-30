@@ -1,28 +1,58 @@
 /* =========================================================
    Agência Criativa Web - estilos.css
-   Conteúdo: variáveis, reset, Flexbox (menu, banner,
-   depoimentos), Grid (sobre, serviços, contato),
-   unidades relativas e media queries.
+   Metodologia: BEM (.bloco__elemento--modificador)
+
+   Organização do arquivo:
+     1. Configurações  - variáveis da identidade visual
+     2. Base           - reset e estilos padrão de tags
+     3. Layout         - container e seções
+     4. Componentes    - blocos reutilizáveis (botao, logo, menu,
+                         card, valores, depoimento, formulario)
+     5. Seções         - blocos específicos da página (cabecalho,
+                         banner, sobre, servicos, depoimentos,
+                         contato, rodape)
+
+   Cada bloco traz as suas próprias media queries logo abaixo,
+   para que tudo sobre um componente fique em um só lugar.
+   Breakpoints: 900px (tablet), 768px (celular), 480px (celular pequeno).
    ========================================================= */
 
-/* ---------- Variáveis (identidade visual) ---------- */
+
+/* =========================================================
+   1. CONFIGURAÇÕES
+   ========================================================= */
 :root {
-    --cor-primaria: #6c2bd9;       /* roxo da marca */
+    /* Cores */
+    --cor-primaria: #6c2bd9;
     --cor-primaria-escura: #4b1a9e;
-    --cor-destaque: #ffb547;       /* amarelo de destaque */
+    --cor-destaque: #ffb547;
+    --cor-destaque-clara: #ffc56e;
     --cor-texto: #1f1b2e;
     --cor-texto-suave: #5b5670;
+    --cor-texto-rodape: #cfcae0;
     --cor-fundo: #ffffff;
     --cor-fundo-alt: #f5f2fb;
+    --cor-borda: #d6d0e6;
 
+    /* Tipografia */
     --fonte: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
 
-    --raio: 0.75rem;               /* rem: relativo à fonte do <html> */
+    /* Formas e efeitos */
+    --raio: 0.75rem;
+    --raio-pilula: 2em;
     --sombra: 0 0.5rem 1.5rem rgba(31, 27, 46, 0.08);
+    --transicao: 0.2s;
+
+    /* Medidas */
     --altura-cabecalho: 4.5rem;
 }
 
-/* ---------- Reset básico ---------- */
+
+/* =========================================================
+   2. BASE
+   Única parte do arquivo com seletores de tag: são regras
+   globais de reset, que valem para a página inteira.
+   ========================================================= */
 *,
 *::before,
 *::after {
@@ -56,24 +86,30 @@ ul {
     list-style: none;
 }
 
-/* Âncoras não ficam escondidas atrás do cabeçalho fixo */
-section {
-    scroll-margin-top: var(--altura-cabecalho);
-}
 
-/* ---------- Utilitários ---------- */
+/* =========================================================
+   3. LAYOUT
+   ========================================================= */
+
+/* ---------- Bloco: container ---------- */
 .container {
-    width: 90%;                    /* %: relativo ao elemento pai */
-    max-width: 72rem;              /* ~1152px */
+    width: 90%;
+    max-width: 72rem;
     margin-inline: auto;
 }
 
+/* ---------- Bloco: secao ---------- */
 .secao {
     padding-block: 5rem;
+    scroll-margin-top: var(--altura-cabecalho); /* âncora não fica atrás do cabeçalho */
+}
+
+.secao--alternada {
+    background-color: var(--cor-fundo-alt);
 }
 
 .secao__titulo {
-    font-size: clamp(1.75rem, 1.2rem + 2vw, 2.5rem); /* cresce com a tela, com limites */
+    font-size: clamp(1.75rem, 1.2rem + 2vw, 2.5rem);
     line-height: 1.2;
     margin-bottom: 1rem;
     color: var(--cor-primaria-escura);
@@ -89,17 +125,28 @@ section {
     margin-bottom: 3rem;
 }
 
-/* Botões: padding em "em" escala junto com a fonte do botão */
+@media (max-width: 768px) {
+    .secao {
+        padding-block: 3.5rem;
+    }
+}
+
+
+/* =========================================================
+   4. COMPONENTES
+   ========================================================= */
+
+/* ---------- Bloco: botao ---------- */
 .botao {
     display: inline-block;
     padding: 0.8em 1.6em;
-    border-radius: 2em;
-    font-weight: 600;
-    font-size: 1rem;
-    text-decoration: none;
     border: 2px solid transparent;
+    border-radius: var(--raio-pilula);
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
     cursor: pointer;
-    transition: transform 0.2s, background-color 0.2s;
+    transition: transform var(--transicao), background-color var(--transicao);
 }
 
 .botao:hover {
@@ -112,7 +159,7 @@ section {
 }
 
 .botao--primario:hover {
-    background-color: #ffc56e;
+    background-color: var(--cor-destaque-clara);
 }
 
 .botao--secundario {
@@ -124,24 +171,7 @@ section {
     background-color: rgba(255, 255, 255, 0.15);
 }
 
-/* =========================================================
-   CABEÇALHO + MENU (FLEXBOX)
-   ========================================================= */
-.cabecalho {
-    position: sticky;
-    top: 0;
-    z-index: 10;
-    background-color: rgba(255, 255, 255, 0.95);
-    box-shadow: 0 1px 0 rgba(31, 27, 46, 0.08);
-}
-
-.cabecalho__conteudo {
-    display: flex;
-    justify-content: space-between; /* logo à esquerda, menu à direita */
-    align-items: center;            /* centraliza na vertical (eixo secundário) */
-    min-height: var(--altura-cabecalho);
-}
-
+/* ---------- Bloco: logo ---------- */
 .logo {
     display: flex;
     align-items: center;
@@ -152,190 +182,80 @@ section {
     text-decoration: none;
 }
 
-.logo__icone {
-    color: var(--cor-primaria);
-}
-
 .logo__destaque {
     color: var(--cor-primaria);
 }
 
+/* ---------- Bloco: menu ---------- */
 .menu__lista {
-    display: flex;                 /* itens do menu lado a lado */
+    display: flex;
     align-items: center;
     gap: 2rem;
 }
 
-.menu__lista a {
-    color: var(--cor-texto);
-    text-decoration: none;
-    font-weight: 500;
+.menu__link {
     padding-block: 0.5em;
+    color: var(--cor-texto);
+    font-weight: 500;
+    text-decoration: none;
 }
 
-.menu__lista a:hover {
+.menu__link:hover {
     color: var(--cor-primaria);
 }
 
-.menu__lista .menu__cta {
+.menu__link--destaque {
+    padding: 0.5em 1.2em;
+    border-radius: var(--raio-pilula);
     background-color: var(--cor-primaria);
     color: #fff;
-    padding: 0.5em 1.2em;
-    border-radius: 2em;
 }
 
-.menu__lista .menu__cta:hover {
+.menu__link--destaque:hover {
     background-color: var(--cor-primaria-escura);
     color: #fff;
 }
 
-/* Checkbox escondido visualmente, mas ainda acessível pelo teclado */
-.menu-toggle {
-    position: absolute;
-    opacity: 0;
-    pointer-events: none;
+@media (max-width: 768px) {
+    /* Menu fechado: escondido abaixo do cabeçalho */
+    .menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background-color: var(--cor-fundo);
+        box-shadow: var(--sombra);
+    }
+
+    .menu__lista {
+        flex-direction: column;    /* itens um embaixo do outro */
+        align-items: stretch;
+        gap: 0;
+        padding: 1rem 5%;
+    }
+
+    .menu__link {
+        display: block;
+        padding: 0.9em 0;
+        border-bottom: 1px solid var(--cor-fundo-alt);
+    }
+
+    .menu__link--destaque {
+        margin-top: 0.75rem;
+        padding: 0.5em 1.2em;
+        border-bottom: none;
+        text-align: center;
+    }
 }
 
-/* Botão hambúrguer: só aparece no celular (ver media query) */
-.menu-botao {
-    display: none;
-    flex-direction: column;
-    justify-content: space-between;
-    width: 1.75rem;
-    height: 1.25rem;
-    cursor: pointer;
-}
-
-.menu-botao span {
-    display: block;
-    height: 3px;
-    border-radius: 3px;
-    background-color: var(--cor-texto);
-    transition: transform 0.3s, opacity 0.3s;
-}
-
-.menu-toggle:focus-visible + .menu-botao {
-    outline: 2px solid var(--cor-primaria);
-    outline-offset: 0.4rem;
-}
-
-/* =========================================================
-   HOME / BANNER
-   ========================================================= */
-.banner {
-    position: relative;
-    min-height: calc(100vh - var(--altura-cabecalho)); /* vh: altura da tela */
-    display: flex;
-    align-items: center;           /* conteúdo centralizado na vertical */
-    color: #fff;
-    overflow: hidden;
-    isolation: isolate;            /* mantém a imagem (z-index: -1) dentro do banner */
-}
-
-.banner__imagem {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;             /* preenche sem distorcer */
-    z-index: -1;
-}
-
-.banner__conteudo {
-    padding-block: 4rem;
-}
-
-.banner__etiqueta {
-    display: inline-block;
-    background-color: rgba(255, 255, 255, 0.15);
-    padding: 0.3em 1em;
-    border-radius: 2em;
-    font-size: 0.875rem;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    margin-bottom: 1.5rem;
-}
-
-.banner__titulo {
-    font-size: clamp(2rem, 1rem + 4vw, 3.75rem); /* vw: acompanha a largura da tela */
-    line-height: 1.1;
-    max-width: 18ch;               /* ch: largura de ~18 caracteres */
-    margin-bottom: 1.5rem;
-}
-
-.banner__texto {
-    font-size: 1.125rem;
-    max-width: 38rem;
-    opacity: 0.9;
-    margin-bottom: 2.5rem;
-}
-
-.banner__acoes {
-    display: flex;
-    flex-wrap: wrap;               /* botões descem de linha se faltar espaço */
-    gap: 1rem;
-}
-
-/* =========================================================
-   SOBRE NÓS (GRID em 2 colunas)
-   ========================================================= */
-.sobre__grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr; /* fr: frações do espaço livre */
-    align-items: center;
-    gap: 4rem;
-}
-
-.sobre__figura img {
-    border-radius: var(--raio);
-    box-shadow: var(--sombra);
-}
-
-.sobre__texto p {
-    color: var(--cor-texto-suave);
-    margin-bottom: 1.5rem;
-}
-
-.sobre__texto h3 {
-    margin-bottom: 0.75rem;
-}
-
-.valores {
-    display: grid;
-    gap: 0.6rem;
-}
-
-.valores li {
-    padding-left: 1.5em;
-    position: relative;
-}
-
-.valores li::before {
-    content: "✦";
-    position: absolute;
-    left: 0;
-    color: var(--cor-primaria);
-}
-
-/* =========================================================
-   SERVIÇOS (CSS GRID)
-   ========================================================= */
-.servicos {
-    background-color: var(--cor-fundo-alt);
-}
-
-.servicos__grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr); /* 3 colunas iguais no desktop */
-    gap: 2rem;
-}
-
+/* ---------- Bloco: card ---------- */
 .card {
-    background-color: var(--cor-fundo);
     padding: 2em;
     border-radius: var(--raio);
+    background-color: var(--cor-fundo);
     box-shadow: var(--sombra);
-    transition: transform 0.2s;
+    transition: transform var(--transicao);
 }
 
 .card:hover {
@@ -348,31 +268,40 @@ section {
     align-items: center;
     width: 3.5rem;
     height: 3.5rem;
-    font-size: 1.75rem;
+    margin-bottom: 1rem;
     border-radius: 50%;
     background-color: var(--cor-fundo-alt);
-    margin-bottom: 1rem;
+    font-size: 1.75rem;
 }
 
-.card h3 {
-    font-size: 1.25rem;
+.card__titulo {
     margin-bottom: 0.5rem;
+    font-size: 1.25rem;
 }
 
-.card p {
+.card__texto {
     color: var(--cor-texto-suave);
 }
 
-/* =========================================================
-   DEPOIMENTOS (FLEXBOX com quebra de linha)
-   ========================================================= */
-.depoimentos__lista {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 2rem;
+/* ---------- Bloco: valores (lista com marcador ✦) ---------- */
+.valores {
+    display: grid;
+    gap: 0.6rem;
 }
 
+.valores__item {
+    position: relative;
+    padding-left: 1.5em;
+}
+
+.valores__item::before {
+    content: "✦";
+    position: absolute;
+    left: 0;
+    color: var(--cor-primaria);
+}
+
+/* ---------- Bloco: depoimento ---------- */
 .depoimento {
     flex: 1 1 18rem;               /* cresce, encolhe e tem base de 18rem */
     display: flex;
@@ -380,17 +309,17 @@ section {
     justify-content: space-between; /* autor sempre no rodapé do card */
     gap: 1.5rem;
     padding: 2em;
-    border-radius: var(--raio);
     border-top: 0.3rem solid var(--cor-primaria);
+    border-radius: var(--raio);
     background-color: var(--cor-fundo-alt);
 }
 
-.depoimento blockquote {
-    font-style: italic;
+.depoimento__citacao {
     color: var(--cor-texto-suave);
+    font-style: italic;
 }
 
-.depoimento figcaption {
+.depoimento__autor {
     display: flex;
     align-items: center;
     gap: 0.8rem;
@@ -411,45 +340,14 @@ section {
     font-weight: 700;
 }
 
-/* =========================================================
-   CONTATO (GRID 1fr 1.5fr)
-   ========================================================= */
-.contato {
-    background-color: var(--cor-fundo-alt);
-}
-
-.contato__grid {
-    display: grid;
-    grid-template-columns: 1fr 1.5fr;
-    gap: 4rem;
-}
-
-.contato__info p {
-    color: var(--cor-texto-suave);
-    margin-bottom: 2rem;
-}
-
-address {
-    font-style: normal;
-}
-
-.contato__lista {
-    display: grid;
-    gap: 1rem;
-}
-
-.contato__lista li {
-    display: flex;
-    gap: 0.75rem;
-}
-
+/* ---------- Bloco: formulario ---------- */
 .formulario {
     display: flex;
     flex-direction: column;
     gap: 1.25rem;
-    background-color: var(--cor-fundo);
     padding: 2.5rem;
     border-radius: var(--raio);
+    background-color: var(--cor-fundo);
     box-shadow: var(--sombra);
 }
 
@@ -459,138 +357,287 @@ address {
     gap: 0.4rem;
 }
 
-.formulario label {
+.formulario__rotulo {
     font-weight: 600;
 }
 
-.formulario input,
-.formulario textarea {
-    font: inherit;
-    padding: 0.75em 1em;
-    border: 1px solid #d6d0e6;
-    border-radius: 0.5rem;
+.formulario__entrada {
     width: 100%;
+    padding: 0.75em 1em;
+    border: 1px solid var(--cor-borda);
+    border-radius: 0.5rem;
+    font: inherit;
 }
 
-.formulario input:focus,
-.formulario textarea:focus {
+.formulario__entrada:focus {
     outline: 2px solid var(--cor-primaria);
     border-color: transparent;
 }
 
-.formulario textarea {
+.formulario__entrada--area {
     resize: vertical;
 }
 
-.formulario .botao {
+.formulario__botao {
     align-self: flex-start;
 }
 
-/* ---------- Rodapé ---------- */
-.rodape {
-    background-color: var(--cor-texto);
-    color: #cfcae0;
-    text-align: center;
-    padding-block: 2rem;
-    font-size: 0.9rem;
-}
-
-/* =========================================================
-   MEDIA QUERIES
-   ========================================================= */
-
-/* Tablet (até 900px) */
-@media (max-width: 900px) {
-    .servicos__grid {
-        grid-template-columns: repeat(2, 1fr); /* 3 -> 2 colunas */
-    }
-
-    .sobre__grid,
-    .contato__grid {
-        gap: 2.5rem;
-    }
-}
-
-/* Celular (até 768px): menu vira hambúrguer e o layout empilha */
 @media (max-width: 768px) {
-    .secao {
-        padding-block: 3.5rem;
-    }
-
-    .menu-botao {
-        display: flex;
-    }
-
-    /* Menu fechado: escondido abaixo do cabeçalho */
-    .menu {
-        position: absolute;
-        top: 100%;
-        left: 0;
-        right: 0;
-        background-color: var(--cor-fundo);
-        box-shadow: var(--sombra);
-        display: none;
-    }
-
-    /* Checkbox marcado -> mostra o menu */
-    .menu-toggle:checked ~ .menu {
-        display: block;
-    }
-
-    .menu__lista {
-        flex-direction: column;    /* itens um embaixo do outro */
-        align-items: stretch;
-        gap: 0;
-        padding: 1rem 5%;
-    }
-
-    .menu__lista a {
-        display: block;
-        padding: 0.9em 0;
-        border-bottom: 1px solid var(--cor-fundo-alt);
-    }
-
-    .menu__lista .menu__cta {
-        margin-top: 0.75rem;
-        text-align: center;
-        border-bottom: none;
-    }
-
-    /* Hambúrguer vira "X" quando aberto */
-    .menu-toggle:checked + .menu-botao span:nth-child(1) {
-        transform: translateY(0.53rem) rotate(45deg);
-    }
-
-    .menu-toggle:checked + .menu-botao span:nth-child(2) {
-        opacity: 0;
-    }
-
-    .menu-toggle:checked + .menu-botao span:nth-child(3) {
-        transform: translateY(-0.53rem) rotate(-45deg);
-    }
-
-    .sobre__grid,
-    .contato__grid {
-        grid-template-columns: 1fr; /* 2 colunas -> 1 coluna */
-    }
-
     .formulario {
         padding: 1.5rem;
     }
 }
 
-/* Celular pequeno (até 480px) */
 @media (max-width: 480px) {
-    .servicos__grid {
-        grid-template-columns: 1fr; /* 2 -> 1 coluna */
+    .formulario__botao {
+        align-self: stretch;
+    }
+}
+
+
+/* =========================================================
+   5. SEÇÕES
+   ========================================================= */
+
+/* ---------- Bloco: cabecalho ---------- */
+.cabecalho {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background-color: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 1px 0 rgba(31, 27, 46, 0.08);
+}
+
+.cabecalho__conteudo {
+    display: flex;
+    justify-content: space-between; /* logo à esquerda, menu à direita */
+    align-items: center;
+    min-height: var(--altura-cabecalho);
+}
+
+/* Checkbox escondido visualmente, mas ainda acessível pelo teclado */
+.cabecalho__toggle {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Botão hambúrguer: só aparece no celular */
+.cabecalho__hamburguer {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 1.75rem;
+    height: 1.25rem;
+    cursor: pointer;
+}
+
+.cabecalho__hamburguer-linha {
+    display: block;
+    height: 3px;
+    border-radius: 3px;
+    background-color: var(--cor-texto);
+    transition: transform 0.3s, opacity 0.3s;
+}
+
+/* Exceção consciente ao BEM: sem JavaScript, o único jeito de reagir
+   ao checkbox é com os combinadores + e ~ a partir de :checked. */
+.cabecalho__toggle:focus-visible + .cabecalho__hamburguer {
+    outline: 2px solid var(--cor-primaria);
+    outline-offset: 0.4rem;
+}
+
+@media (max-width: 768px) {
+    .cabecalho__hamburguer {
+        display: flex;
     }
 
-    .banner__acoes .botao {
+    /* Checkbox marcado -> mostra o menu */
+    .cabecalho__toggle:checked ~ .menu {
+        display: block;
+    }
+
+    /* Hambúrguer vira "X" quando aberto */
+    .cabecalho__toggle:checked + .cabecalho__hamburguer .cabecalho__hamburguer-linha:nth-child(1) {
+        transform: translateY(0.53rem) rotate(45deg);
+    }
+
+    .cabecalho__toggle:checked + .cabecalho__hamburguer .cabecalho__hamburguer-linha:nth-child(2) {
+        opacity: 0;
+    }
+
+    .cabecalho__toggle:checked + .cabecalho__hamburguer .cabecalho__hamburguer-linha:nth-child(3) {
+        transform: translateY(-0.53rem) rotate(-45deg);
+    }
+}
+
+/* ---------- Bloco: banner ---------- */
+.banner {
+    position: relative;
+    isolation: isolate;            /* mantém a imagem (z-index: -1) dentro do banner */
+    display: flex;
+    align-items: center;
+    min-height: calc(100vh - var(--altura-cabecalho));
+    overflow: hidden;
+    color: #fff;
+    scroll-margin-top: var(--altura-cabecalho);
+}
+
+.banner__imagem {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;             /* preenche sem distorcer */
+}
+
+.banner__conteudo {
+    padding-block: 4rem;
+}
+
+.banner__etiqueta {
+    display: inline-block;
+    margin-bottom: 1.5rem;
+    padding: 0.3em 1em;
+    border-radius: var(--raio-pilula);
+    background-color: rgba(255, 255, 255, 0.15);
+    font-size: 0.875rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.banner__titulo {
+    max-width: 18ch;
+    margin-bottom: 1.5rem;
+    font-size: clamp(2rem, 1rem + 4vw, 3.75rem);
+    line-height: 1.1;
+}
+
+.banner__texto {
+    max-width: 38rem;
+    margin-bottom: 2.5rem;
+    font-size: 1.125rem;
+    opacity: 0.9;
+}
+
+.banner__acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+@media (max-width: 480px) {
+    .banner__botao {
         flex: 1 1 100%;            /* botões ocupam a largura toda */
         text-align: center;
     }
+}
 
-    .formulario .botao {
-        align-self: stretch;
+/* ---------- Bloco: sobre ---------- */
+.sobre__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 4rem;
+}
+
+.sobre__imagem {
+    border-radius: var(--raio);
+    box-shadow: var(--sombra);
+}
+
+.sobre__paragrafo {
+    margin-bottom: 1.5rem;
+    color: var(--cor-texto-suave);
+}
+
+.sobre__subtitulo {
+    margin-bottom: 0.75rem;
+}
+
+@media (max-width: 900px) {
+    .sobre__grid {
+        gap: 2.5rem;
     }
+}
+
+@media (max-width: 768px) {
+    .sobre__grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ---------- Bloco: servicos ---------- */
+.servicos__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+}
+
+@media (max-width: 900px) {
+    .servicos__grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .servicos__grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ---------- Bloco: depoimentos ---------- */
+.depoimentos__lista {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2rem;
+}
+
+/* ---------- Bloco: contato ---------- */
+.contato__grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 4rem;
+}
+
+.contato__texto {
+    margin-bottom: 2rem;
+    color: var(--cor-texto-suave);
+}
+
+.contato__endereco {
+    font-style: normal;
+}
+
+.contato__lista {
+    display: grid;
+    gap: 1rem;
+}
+
+.contato__item {
+    display: flex;
+    gap: 0.75rem;
+}
+
+@media (max-width: 900px) {
+    .contato__grid {
+        gap: 2.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .contato__grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ---------- Bloco: rodape ---------- */
+.rodape {
+    padding-block: 2rem;
+    background-color: var(--cor-texto);
+    color: var(--cor-texto-rodape);
+    font-size: 0.9rem;
+    text-align: center;
 }
